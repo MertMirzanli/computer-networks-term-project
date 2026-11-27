@@ -1,0 +1,27 @@
+! ===== SW1 (Cisco 2960) - VLANs (Video 6) =====
+! PC0=Fa0/1, PC1=Fa0/3 (VLAN10) | PC2=Fa0/5, PC3=Fa0/7 (VLAN20) | Gi0/1 trunk to R1
+enable
+configure terminal
+hostname SW1
+!
+vlan 10
+ name STAFF
+exit
+vlan 20
+ name GUEST
+exit
+!
+interface range FastEthernet0/1 , FastEthernet0/3
+ switchport mode access
+ switchport access vlan 10
+exit
+interface range FastEthernet0/5 , FastEthernet0/7
+ switchport mode access
+ switchport access vlan 20
+exit
+interface GigabitEthernet0/1
+ description Trunk to R1 G0/0
+ switchport mode trunk
+exit
+end
+write memory

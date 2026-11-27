@@ -1,0 +1,42 @@
+! ===== R1 (Cisco 2911) - Office A: VLAN 10 STAFF + VLAN 20 GUEST =====
+! Router-on-a-stick (Video 6), DHCP server (Video 4), static routes (Video 5)
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+!
+interface GigabitEthernet0/0
+ description Trunk to SW1
+ no shutdown
+exit
+interface GigabitEthernet0/0.10
+ description VLAN10-STAFF gateway
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+exit
+interface GigabitEthernet0/0.20
+ description VLAN20-GUEST gateway
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+exit
+interface GigabitEthernet0/2
+ description Link to R2 (R2 G0/1)
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+exit
+!
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ip dhcp excluded-address 192.168.20.1 192.168.20.10
+ip dhcp pool STAFF
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+exit
+ip dhcp pool GUEST
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+exit
+!
+ip route 192.168.30.0 255.255.255.0 10.0.0.2
+ip route 192.168.40.0 255.255.255.0 10.0.0.2
+end
+write memory

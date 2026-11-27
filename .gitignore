@@ -1,0 +1,20 @@
+# Cisco IOS images are licensed software - never commit them
+*.image
+*.bin
+*.ghost
+
+# GNS3/Dynamips runtime files (generated, large or derived from the IOS image)
+GNS3_DHCP/project-files/dynamips/ilt_*
+GNS3_DHCP/project-files/dynamips/*/c3725_*_rom
+GNS3_DHCP/project-files/dynamips/*/c3725_*_ssa
+GNS3_DHCP/project-files/dynamips/*/c3725_*_slot*
+GNS3_DHCP/project-files/dynamips/*/c3725_*_rommon_vars
+*.log
+*_log.txt
+*_stdout.txt
+GNS3_DHCP/*.backup
+GNS3_DHCP/*.gns3.backup
+
+# Office temp files
+~$*
+*_lock

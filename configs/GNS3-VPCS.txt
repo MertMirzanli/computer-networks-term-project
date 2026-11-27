@@ -1,0 +1,6 @@
+# ===== Each VPCS PC console =====
+ip dhcp            # request an address (DORA)
+show ip            # shows IP / gateway received from GNS-R1
+ping 192.168.50.1  # gateway
+ping 192.168.60.11 # PC on the other LAN (address from 'show ip' on that PC)
+save

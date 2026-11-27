@@ -1,0 +1,6 @@
+! ===== SW2 (Cisco 2960) - Office B, single flat LAN (no VLAN needed) =====
+enable
+configure terminal
+hostname SW2
+end
+write memory
